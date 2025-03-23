@@ -9,13 +9,10 @@ class Paddle(Turtle):
         self.color(PADDLE_COLOR)
         self.shapesize(stretch_wid = 1, stretch_len = 7)
         self.penup()
-        #
         #The Num of Pixels to Move
         self.x_move = PADDLE_PIXEL_MOVEMENT
-        #
-        #Starting Pos
+        #Starting Position
         self.sety(PADDLE_STARTING_Y)
-        #
     #Move Right By 10 Pixels
     def move_right(self):
         if self.xcor() < 370:

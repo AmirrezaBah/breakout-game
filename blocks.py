@@ -4,7 +4,7 @@ from CONSTANTS import BLOCKS_COLORS, BLOCKS_STARTING_X_POSITION, BLOCKS_STARTING
 
 class Blocks:
     def __init__(self):
-        self.blocks = []
+        #Starting Position of Blocks on X and Y axes
         self.starting_x_position  = BLOCKS_STARTING_X_POSITION
         self.starting_y_position = BLOCKS_STARTING_Y_POSITION
         self.initialize_blocks()
@@ -12,6 +12,7 @@ class Blocks:
         #Number of Rows
         for row in range(0, 15, 2):
             row_color = random.sample(BLOCKS_COLORS, k = 1)
+            #Number of Blocks per Row
             for block_num in range(NUM_BLOCKS_PER_ROW):
                 block = Turtle()
                 block.shape('square')

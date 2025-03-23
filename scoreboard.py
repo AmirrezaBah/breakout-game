@@ -3,6 +3,7 @@ from CONSTANTS import PEN_COLOR
 
 class ScoreBoard(Turtle):
     def __init__(self):
+        #Scorebord Characteristics
         super().__init__()
         self.hideturtle()
         self.penup()

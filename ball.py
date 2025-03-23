@@ -10,5 +10,6 @@ class Ball(Turtle):
         self.color(BALL_COLOR)
         self.penup()
         self.speed(BALL_SPEED)
+        #Teleport Ball to Starting Position
         self.sety(y = BALL_STARTING_Y_POSITION)
         self.showturtle()
