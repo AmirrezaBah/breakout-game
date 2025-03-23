@@ -17,7 +17,6 @@ paddle = Paddle()
 #Create Blocks
 blocks = Blocks()
 
-
 #Iniailize ScoreBoard
 score_board = ScoreBoard()
 

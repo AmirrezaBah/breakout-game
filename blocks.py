@@ -23,10 +23,3 @@ class Blocks:
                 block.teleport(x = self.starting_x_position + (block_num * 110),
                                y= self.starting_y_position - (row * 25))
                 self.all_blocks.append(block)
-                print(len(self.all_blocks))
-
-
-
-
-
-
