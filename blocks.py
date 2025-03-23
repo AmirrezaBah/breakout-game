@@ -1,6 +1,6 @@
 from turtle import Turtle
 import random
-from CONSTANTS import BLOCKS_COLORS, BLOCKS_STARTING_X_POSITION, BLOCKS_STARTING_Y_POSITION
+from CONSTANTS import BLOCKS_COLORS, BLOCKS_STARTING_X_POSITION, BLOCKS_STARTING_Y_POSITION, NUM_BLOCKS_PER_ROW
 
 class Blocks:
     def __init__(self):
@@ -9,9 +9,10 @@ class Blocks:
         self.starting_y_position = BLOCKS_STARTING_Y_POSITION
         self.initialize_blocks()
     def initialize_blocks(self):
+        #Number of Rows
         for row in range(0, 15, 2):
             row_color = random.sample(BLOCKS_COLORS, k = 1)
-            for block_num in range(12):
+            for block_num in range(NUM_BLOCKS_PER_ROW):
                 block = Turtle()
                 block.shape('square')
                 block.color(row_color)
