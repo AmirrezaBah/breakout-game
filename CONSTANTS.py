@@ -10,11 +10,11 @@ BALL_STARTING_Y_POSITION = -200
 PEN_COLOR = 'white'
 #Blocks
 BLOCKS_COLORS = [
-    "crimson", "dark red", "firebrick", "red", "tomato",
-    "orange red", "gold", "dark orange", "chocolate", "saddle brown",
-    "lime", "chartreuse", "green", "forest green", "sea green",
-    "cyan", "dark turquoise", "navy", "dark violet", "purple",
-    "dark magenta", "magenta", "deep pink", "hot pink", "orchid"
+    "crimson", "gold", "lime", "cyan",
+    "orange red", "forest green", "deep sky blue", "purple",
+    "firebrick", "chartreuse", "hot pink", "saddle brown",
+    "dark orange", "orchid", "dark turquoise", "deep pink", "dark violet",
+    "chocolate", "magenta", "peru"
 ]
 BLOCKS_STARTING_X_POSITION = -600
 BLOCKS_STARTING_Y_POSITION = 280

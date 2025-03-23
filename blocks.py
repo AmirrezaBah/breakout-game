@@ -5,13 +5,14 @@ from CONSTANTS import BLOCKS_COLORS, BLOCKS_STARTING_X_POSITION, BLOCKS_STARTING
 class Blocks:
     def __init__(self):
         #Starting Position of Blocks on X and Y axes
+        self.all_blocks = []
         self.starting_x_position  = BLOCKS_STARTING_X_POSITION
         self.starting_y_position = BLOCKS_STARTING_Y_POSITION
         self.initialize_blocks()
     def initialize_blocks(self):
         #Number of Rows
         for row in range(0, 15, 2):
-            row_color = random.sample(BLOCKS_COLORS, k = 1)
+            row_color = random.choice(BLOCKS_COLORS)
             #Number of Blocks per Row
             for block_num in range(NUM_BLOCKS_PER_ROW):
                 block = Turtle()
@@ -21,6 +22,8 @@ class Blocks:
                 block.shapesize(stretch_len = random.randint(3, 5), stretch_wid = 1.25)
                 block.teleport(x = self.starting_x_position + (block_num * 110),
                                y= self.starting_y_position - (row * 25))
+                self.all_blocks.append(block)
+                print(len(self.all_blocks))
 
 
 
