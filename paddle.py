@@ -15,9 +15,9 @@ class Paddle(Turtle):
         self.sety(PADDLE_STARTING_Y)
     #Move Right By 10 Pixels
     def move_right(self):
-        if self.xcor() < 370:
+        if self.xcor() < 630:
             self.setx(self.xcor() + self.x_move)
     #Move Left By 10 Pixels
     def move_left(self):
-        if self.xcor() > -370:
+        if self.xcor() > -630:
             self.setx(self.xcor() - self.x_move)
