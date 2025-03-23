@@ -1,0 +1,27 @@
+from turtle import Turtle
+import random
+from CONSTANTS import BLOCKS_COLORS, BLOCKS_STARTING_X_POSITION, BLOCKS_STARTING_Y_POSITION
+
+class Blocks:
+    def __init__(self):
+        self.blocks = []
+        self.starting_x_position  = BLOCKS_STARTING_X_POSITION
+        self.starting_y_position = BLOCKS_STARTING_Y_POSITION
+        self.initialize_blocks()
+    def initialize_blocks(self):
+        for row in range(0, 15, 2):
+            row_color = random.sample(BLOCKS_COLORS, k = 1)
+            for block_num in range(12):
+                block = Turtle()
+                block.shape('square')
+                block.color(row_color)
+                block.penup()
+                block.shapesize(stretch_len = random.randint(3, 5), stretch_wid = 1.25)
+                block.teleport(x = self.starting_x_position + (block_num * 110),
+                               y= self.starting_y_position - (row * 25))
+
+
+
+
+
+
