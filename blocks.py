@@ -8,11 +8,12 @@ class Blocks:
         self.all_blocks = []
         self.starting_x_position  = BLOCKS_STARTING_X_POSITION
         self.starting_y_position = BLOCKS_STARTING_Y_POSITION
+        self.all_colors = BLOCKS_COLORS
         self.initialize_blocks()
     def initialize_blocks(self):
         #Number of Rows
         for row in range(0, 15, 2):
-            row_color = random.choice(BLOCKS_COLORS)
+            row_color = self.all_colors.pop(random.randrange(len(self.all_colors)))
             #Number of Blocks per Row
             for block_num in range(NUM_BLOCKS_PER_ROW):
                 block = Turtle()
