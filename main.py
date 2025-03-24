@@ -32,27 +32,33 @@ ball = Ball()
 
 #Initialize game:
 while score_board.game:
+
     #Move Ball and Update Screen
     ball.move_ball()
     screen.update()
+
     #Detect Collision with Upper Edge
-    if ball.ycor() > 325:
+    if ball.ycor() >= 330:
         ball.y_bounce()
+
     #Detect Collision with Vertical Edges
-    if ball.xcor() > 690 or ball.xcor() < -690:
+    if ball.xcor() >= 680 or ball.xcor() <= -680:
         ball.x_bounce()
+
     #Detect Collision with Paddle
-    if ball.distance(paddle) < 75 and ball.ycor() < -280:
+    if ball.distance(paddle) <= 70 and ball.ycor() <= -285:
         ball.y_bounce()
+
     #Detect Collision with Blocks
     for collide_block in blocks.all_blocks:
-        if ball.distance(collide_block) < 55 and abs(ball.ycor() - collide_block.ycor()) < 30:
-            if 42.5 <= abs(ball.xcor() - collide_block.xcor()) <= 55:
+        if ball.distance(collide_block) < 54 and abs(ball.ycor() - collide_block.ycor()) <= 30:
+            if 50 <= abs(ball.xcor() - collide_block.xcor()) <= 65:
                 ball.x_bounce()
                 after_collision(block = collide_block)
                 break
             ball.y_bounce()
             after_collision(block = collide_block)
+
     #Endgame Sequences
     if not blocks.all_blocks:
         score_board.game = False
@@ -60,11 +66,11 @@ while score_board.game:
                             message = 'Congratulations!!!🥳🎉🎊You Have Achieved '
                                       'What Very Few People on Earth Have!\n'
                                       'Would You Like  to Restart the Game?')
-    if ball.ycor() < -300:
-        messagebox.showinfo(title = 'You Missed the Ball!😭',
-                            message = "Unfortunate! I'm Sure You'll Get it Next Time!")
-        score_board.game = False
 
+    if ball.ycor() <= -315:
+        messagebox.showinfo(title = 'You Missed the Ball!😭',
+                            message = "Unfortunate! You'll Get it Next Time!")
+        score_board.game = False
 
     #Screen Listens For Keyboard Inputs
     screen.listen()

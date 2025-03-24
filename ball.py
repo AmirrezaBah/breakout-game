@@ -1,5 +1,5 @@
 from turtle import Turtle
-from CONSTANTS import BALL_SPEED, BALL_COLOR, BALL_STARTING_Y_POSITION
+from CONSTANTS import BALL_COLOR, BALL_STARTING_Y_POSITION
 
 class Ball(Turtle):
     def __init__(self):
@@ -9,7 +9,6 @@ class Ball(Turtle):
         self.shape('circle')
         self.color(BALL_COLOR)
         self.penup()
-        self.speed(BALL_SPEED)
         #Teleport Ball to Starting Position
         self.sety(y = BALL_STARTING_Y_POSITION)
         self.showturtle()
@@ -27,5 +26,5 @@ class Ball(Turtle):
     def x_bounce(self):
         self.x_move *= -1
     def increase_ball_speed(self):
-        self.x_move *= 1.02  # Increase by 10%
-        self.y_move *= 1.02
+        self.x_move *= 1.01
+        self.y_move *= 1.01

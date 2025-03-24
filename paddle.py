@@ -7,7 +7,7 @@ class Paddle(Turtle):
         #Paddle Shape
         self.shape('square')
         self.color(PADDLE_COLOR)
-        self.shapesize(stretch_wid = 1, stretch_len = 7)
+        self.shapesize(stretch_wid = 0.5, stretch_len = 7)
         self.penup()
         #The Num of Pixels to Move
         self.x_move = PADDLE_PIXEL_MOVEMENT
