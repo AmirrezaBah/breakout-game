@@ -24,3 +24,6 @@ class Ball(Turtle):
         self.y_move *= -1
     def x_bounce(self):
         self.x_move *= -1
+    def increase_ball_speed(self):
+        self.x_move *= 1.02  # Increase by 10%
+        self.y_move *= 1.02
