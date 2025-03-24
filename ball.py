@@ -22,6 +22,8 @@ class Ball(Turtle):
         self.goto(new_x, new_y)
     def y_bounce(self):
         self.y_move *= -1
+        if abs(self.y_move) < 0.2:
+            self.y_move += 0.2 if self.y_move > 0 else -0.2
     def x_bounce(self):
         self.x_move *= -1
     def increase_ball_speed(self):

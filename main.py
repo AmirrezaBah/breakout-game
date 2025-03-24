@@ -47,7 +47,7 @@ while score_board.game:
     #Detect Collision with Blocks
     for collide_block in blocks.all_blocks:
         if ball.distance(collide_block) < 55 and abs(ball.ycor() - collide_block.ycor()) < 30:
-            if 40 <= abs(ball.xcor() - collide_block.xcor()) <= 60:
+            if 42.5 <= abs(ball.xcor() - collide_block.xcor()) <= 55:
                 ball.x_bounce()
                 after_collision(block = collide_block)
                 break
@@ -60,7 +60,7 @@ while score_board.game:
                             message = 'Congratulations!!!🥳🎉🎊You Have Achieved '
                                       'What Very Few People on Earth Have!\n'
                                       'Would You Like  to Restart the Game?')
-    if ball.ycor() < -320:
+    if ball.ycor() < -300:
         messagebox.showinfo(title = 'You Missed the Ball!😭',
                             message = "Unfortunate! I'm Sure You'll Get it Next Time!")
         score_board.game = False
