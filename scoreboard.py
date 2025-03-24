@@ -7,6 +7,9 @@ class ScoreBoard(Turtle):
         super().__init__()
         self.hideturtle()
         self.penup()
+        self.score = 0
         self.teleport(x = -600, y = 300)
         self.pencolor(PEN_COLOR)
-        self.write('Score: ', font = ("Impact", 26, "bold"))
+        self.show_score()
+    def show_score(self):
+        self.write(f'Score: {self.score}', font = ("Impact", 26, "bold"))

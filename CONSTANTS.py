@@ -16,6 +16,6 @@ BLOCKS_COLORS = [
     "dark orange", "orchid", "dark turquoise", "deep pink", "dark violet",
     "chocolate", "magenta", "peru"
 ]
-BLOCKS_STARTING_X_POSITION = -600
+BLOCKS_STARTING_X_POSITION = -650
 BLOCKS_STARTING_Y_POSITION = 280
 NUM_BLOCKS_PER_ROW = 12

@@ -20,7 +20,7 @@ class Blocks:
                 block.shape('square')
                 block.color(row_color)
                 block.penup()
-                block.shapesize(stretch_len = random.randint(3, 5), stretch_wid = 1.25)
-                block.teleport(x = self.starting_x_position + (block_num * 110),
+                block.shapesize(stretch_len = random.randint(4, 5), stretch_wid = 2)
+                block.teleport(x = self.starting_x_position + (block_num * 117),
                                y= self.starting_y_position - (row * 25))
                 self.all_blocks.append(block)
