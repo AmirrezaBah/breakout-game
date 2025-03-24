@@ -13,9 +13,9 @@ class Ball(Turtle):
         #Teleport Ball to Starting Position
         self.sety(y = BALL_STARTING_Y_POSITION)
         self.showturtle()
-        #Pixels to Move at Each Movement
-        self.x_move = 1
-        self.y_move = 1
+        #Pixels to Move at Each Movement (Start)
+        self.x_move = 0.5
+        self.y_move = 0.5
     def move_ball(self):
         new_x = self.xcor() + self.x_move
         new_y = self.ycor() + self.y_move

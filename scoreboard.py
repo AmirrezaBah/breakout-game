@@ -16,3 +16,5 @@ class ScoreBoard(Turtle):
         self.write(f'Score: {self.score}', font = ("Impact", 26, "bold"))
     def add_score(self):
         self.score += 1
+        self.clear()
+        self.show_score()

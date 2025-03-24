@@ -29,11 +29,24 @@ while score_board.game:
     ball.move_ball()
     screen.update()
     #Detect Collision with Vertical Edges
-    if ball.xcor() > 685 or ball.xcor() < -685:
+    if ball.xcor() > 690 or ball.xcor() < -690:
         ball.x_bounce()
     #Detect Collision with Paddle
-    if ball.distance(paddle) < 80 and ball.ycor() < -280:
+    if ball.distance(paddle) < 70 and ball.ycor() < -280:
         ball.y_bounce()
+    #Detect Collision with Blocks
+    for collide_block in blocks.all_blocks:
+        if ball.distance(collide_block) < 55 and abs(ball.ycor() - collide_block.ycor()) < 30:
+            if 40 <= abs(ball.xcor() - collide_block.xcor()) <= 60:
+                ball.x_bounce()
+                blocks.delete_block(block=collide_block)
+                score_board.add_score()
+                break
+            ball.y_bounce()
+            blocks.delete_block(block = collide_block)
+            score_board.add_score()
+
+
 
     #Screen Listens For Keyboard Inputs
     screen.listen()
