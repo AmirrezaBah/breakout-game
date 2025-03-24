@@ -6,6 +6,7 @@ class ScoreBoard(Turtle):
         #Scorebord Characteristics
         super().__init__()
         self.hideturtle()
+        self.game = True
         self.penup()
         self.score = 0
         self.teleport(x = -600, y = 300)

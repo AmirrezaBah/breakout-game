@@ -22,13 +22,17 @@ score_board = ScoreBoard()
 
 #Initialize Ball
 ball = Ball()
-screen.tracer(1)
 
-#Screen Listens For Keyboard Inputs
-screen.listen()
+#Initialize game:
+while score_board.game:
+    ball.move_ball()
+    screen.update()
 
-#Key Bind
-screen.onkey(key = 'Right', fun = paddle.move_right)
-screen.onkey(key = 'Left', fun = paddle.move_left)
+    #Screen Listens For Keyboard Inputs
+    screen.listen()
+
+    #Key Bind
+    screen.onkey(key = 'Right', fun = paddle.move_right)
+    screen.onkey(key = 'Left', fun = paddle.move_left)
 
 screen.mainloop()
