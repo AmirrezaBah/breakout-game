@@ -19,7 +19,7 @@ def after_collision(block):
 
 #Create Paddle
 screen.tracer(0)
-paddle = Paddle()
+paddle = Paddle(screen = screen)
 
 #Create Blocks
 blocks = Blocks()
@@ -78,5 +78,6 @@ while score_board.game:
     #Key Bind
     screen.onkey(key = 'Right', fun = paddle.move_right)
     screen.onkey(key = 'Left', fun = paddle.move_left)
+    screen.cv.bind('<Motion>', func = paddle.move_paddle)
 
 screen.mainloop()
