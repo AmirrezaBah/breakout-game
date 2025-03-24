@@ -25,8 +25,15 @@ ball = Ball()
 
 #Initialize game:
 while score_board.game:
+    #Move Ball and Update Screen
     ball.move_ball()
     screen.update()
+    #Detect Collision with Vertical Edges
+    if ball.xcor() > 685 or ball.xcor() < -685:
+        ball.x_bounce()
+    #Detect Collision with Paddle
+    if ball.distance(paddle) < 80 and ball.ycor() < -280:
+        ball.y_bounce()
 
     #Screen Listens For Keyboard Inputs
     screen.listen()
