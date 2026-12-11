@@ -7,12 +7,12 @@ A desktop recreation of the classic Breakout arcade game, implemented in Python 
 - Keyboard and mouse control of the paddle.
 - Ball movement and collision detection against walls, the paddle, and bricks.
 - A field of 96 bricks arranged in eight rows, with randomized row colors and brick widths.
-- Score tracking and progressive difficulty: the ball's movement increments increase by 6% after each brick is destroyed.
+- Score tracking and progressive difficulty: the ball's movement increments increase by 6% after each brick is destroyed until a safe speed cap is reached.
 - Victory and defeat notifications through Tkinter dialogs.
 
 ## Requirements
 
-- Python 3.12 or later (the implementation uses `Turtle.teleport()`).
+- Python 3 (3.11 or 3.12 recommended).
 - Turtle and Tkinter, both part of the Python standard library. On some Linux distributions, Tkinter must be installed separately (for example, `sudo apt install python3-tk` on Debian or Ubuntu).
 - A graphical desktop environment capable of displaying the 1400 × 700 game window.
 
@@ -28,7 +28,7 @@ cd breakout-game
 python main.py
 ```
 
-On systems where Python 3 is invoked as `python3`, use `python3 main.py` instead. Run the program from the repository root so that the bundled background image can be located.
+On systems where Python 3 is invoked as `python3`, use `python3 main.py` instead. The bundled background image is resolved relative to the script.
 
 ## Controls and gameplay
 
@@ -54,9 +54,9 @@ Keep the ball in play by deflecting it with the paddle. Each destroyed brick add
 
 ## Implementation notes
 
-The game uses a manually updated Turtle rendering loop. The ball's position is advanced on each iteration, and collision checks determine whether to reverse its horizontal or vertical movement. Dedicated classes encapsulate the behavior of the ball, paddle, bricks and scoreboard, while the entry point coordinates interactions between these components.
+The game uses a scheduled Turtle update loop with a nominal 10 ms interval. The ball's position is advanced on each step, and collision checks determine whether to reverse its horizontal or vertical movement. Dedicated classes encapsulate the behavior of the ball, paddle, bricks and scoreboard, while the entry point coordinates interactions between these components.
 
-Collision detection is based on position and distance thresholds rather than a full physics engine. Movement is expressed in increments per loop iteration, so gameplay speed can depend on rendering performance. The current implementation is a single-round desktop application without an in-game restart mechanism.
+Collision detection uses the brick dimensions, a simplified ball bounding box, and directional wall and paddle checks rather than a full physics engine. Ball speed is capped to reduce missed collisions. The event loop is not a precision timer, so rendering performance can still affect speed. The current implementation is a single-round desktop application without an in-game restart mechanism.
 
 ## Author
 
