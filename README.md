@@ -23,8 +23,8 @@ No third-party Python packages are required.
 Clone the repository and launch the game from its root directory:
 
 ```bash
-git clone https://github.com/AmirrezaBah/Breakout_Game.git
-cd Breakout_Game
+git clone https://github.com/AmirrezaBah/breakout-game.git
+cd breakout-game
 python main.py
 ```
 
