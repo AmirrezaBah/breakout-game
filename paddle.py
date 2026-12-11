@@ -14,13 +14,12 @@ class Paddle(Turtle):
         self.x_move = PADDLE_PIXEL_MOVEMENT
         #Starting Position
         self.sety(PADDLE_STARTING_Y)
-    #Move Right By 10 Pixels
     def move_right(self):
-        if self.xcor() < 630:
-            self.setx(self.xcor() + self.x_move)
-    #Move Left By 10 Pixels
+        self.setx(min(630, self.xcor() + self.x_move))
+
     def move_left(self):
-        if self.xcor() > -630:
-            self.setx(self.xcor() - self.x_move)
+        self.setx(max(-630, self.xcor() - self.x_move))
+
     def move_paddle(self, event):
-        self.setx(event.x - self.screen.window_width() // 2)
+        x = self.screen.cv.canvasx(event.x) / self.screen.xscale
+        self.setx(max(-630, min(630, x)))
